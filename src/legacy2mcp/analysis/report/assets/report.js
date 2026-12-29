@@ -52,6 +52,7 @@
     queue: { label: "Queue", shape: "round-rectangle", token: "--series-4" },
     file: { label: "Files", shape: "rectangle", token: "--series-6" },
     auth: { label: "Auth", shape: "pentagon", token: "--series-5" },
+    process: { label: "Process", shape: "hexagon", token: "--series-3" },
   };
   const STEP_ICON = { enter: "▶", call: "→", async: "⇢", effect: "●", seen: "↺" };
 

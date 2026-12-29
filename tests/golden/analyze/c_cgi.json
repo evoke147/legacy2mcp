@@ -1,0 +1,908 @@
+{
+  "schema_version": "1",
+  "project": "c_cgi",
+  "summary": {
+    "files": 5,
+    "lines": 75,
+    "languages": {
+      "c": {
+        "files": 5,
+        "lines": 75
+      }
+    },
+    "frameworks": [
+      "cgi"
+    ],
+    "entry_points": 3,
+    "functions": 7,
+    "side_effects": {
+      "db": 6,
+      "http_out": 1,
+      "process": 1
+    },
+    "flows": 3,
+    "risk": {
+      "read_only": 1,
+      "low_risk_write": 0,
+      "high_risk": 2
+    }
+  },
+  "scan": {
+    "included_files": 5,
+    "excluded": {},
+    "ignore_files": [],
+    "exclude_patterns": [],
+    "notes": []
+  },
+  "modules": [
+    {
+      "path": "billing.pc",
+      "language": "c",
+      "name": "billing",
+      "lines": 13,
+      "imports": {
+        "stdio.h": "stdio.h"
+      },
+      "exports": {},
+      "functions": [
+        {
+          "qualname": "settle",
+          "line": 3,
+          "end_line": 13,
+          "params": [
+            {
+              "name": "customer_id",
+              "type": "int",
+              "required": true,
+              "location": null
+            }
+          ],
+          "decorators": [],
+          "calls": [],
+          "side_effects": [
+            {
+              "kind": "db",
+              "op": "read",
+              "call": "EXEC SQL",
+              "line": 8,
+              "detail": "customers",
+              "verb": "SELECT"
+            },
+            {
+              "kind": "db",
+              "op": "write",
+              "call": "EXEC SQL",
+              "line": 9,
+              "detail": "billing",
+              "verb": "UPDATE"
+            },
+            {
+              "kind": "db",
+              "op": "write",
+              "call": "EXEC SQL",
+              "line": 11,
+              "detail": "",
+              "verb": "commit"
+            }
+          ],
+          "docstring": "",
+          "is_async": false,
+          "http_methods": [],
+          "call_sites": {},
+          "method_branches": []
+        }
+      ],
+      "classes": [],
+      "parse_error": null
+    },
+    {
+      "path": "cgi-bin/charge.c",
+      "language": "c",
+      "name": "cgi-bin/charge",
+      "lines": 23,
+      "imports": {
+        "curl/curl.h": "curl/curl.h",
+        "mysql.h": "mysql.h",
+        "stdlib.h": "stdlib.h",
+        "string.h": "string.h"
+      },
+      "exports": {},
+      "functions": [
+        {
+          "qualname": "notify_billing",
+          "line": 6,
+          "end_line": 12,
+          "params": [],
+          "decorators": [],
+          "calls": [
+            "curl_easy_init",
+            "curl_easy_perform",
+            "curl_easy_setopt"
+          ],
+          "side_effects": [
+            {
+              "kind": "http_out",
+              "op": "write",
+              "call": "curl_easy_perform",
+              "line": 11,
+              "detail": "https://api.example.com/charge",
+              "verb": "post"
+            }
+          ],
+          "docstring": "",
+          "is_async": false,
+          "http_methods": [],
+          "call_sites": {
+            "curl_easy_init": 8,
+            "curl_easy_setopt": 9,
+            "curl_easy_perform": 11
+          },
+          "method_branches": []
+        },
+        {
+          "qualname": "main",
+          "line": 14,
+          "end_line": 23,
+          "params": [],
+          "decorators": [],
+          "calls": [
+            "getenv",
+            "mysql_query",
+            "notify_billing",
+            "strcmp"
+          ],
+          "side_effects": [
+            {
+              "kind": "db",
+              "op": "write",
+              "call": "mysql_query",
+              "line": 19,
+              "detail": "accounts",
+              "verb": "UPDATE"
+            }
+          ],
+          "docstring": "",
+          "is_async": false,
+          "http_methods": [
+            "POST"
+          ],
+          "call_sites": {
+            "getenv": 16,
+            "strcmp": 18,
+            "mysql_query": 19,
+            "notify_billing": 20
+          },
+          "method_branches": []
+        }
+      ],
+      "classes": [],
+      "parse_error": null
+    },
+    {
+      "path": "cgi-bin/delete_order.c",
+      "language": "c",
+      "name": "cgi-bin/delete_order",
+      "lines": 14,
+      "imports": {
+        "libpq-fe.h": "libpq-fe.h",
+        "stdlib.h": "stdlib.h",
+        "string.h": "string.h"
+      },
+      "exports": {},
+      "functions": [
+        {
+          "qualname": "main",
+          "line": 6,
+          "end_line": 14,
+          "params": [
+            {
+              "name": "id",
+              "type": null,
+              "required": false,
+              "location": "query"
+            }
+          ],
+          "decorators": [],
+          "calls": [
+            "PQexec",
+            "getenv",
+            "strcmp",
+            "strstr"
+          ],
+          "side_effects": [
+            {
+              "kind": "db",
+              "op": "write",
+              "call": "PQexec",
+              "line": 11,
+              "detail": "orders",
+              "verb": "DELETE"
+            }
+          ],
+          "docstring": "",
+          "is_async": false,
+          "http_methods": [
+            "DELETE"
+          ],
+          "call_sites": {
+            "getenv": 8,
+            "strcmp": 10,
+            "strstr": 10,
+            "PQexec": 11
+          },
+          "method_branches": []
+        }
+      ],
+      "classes": [],
+      "parse_error": null
+    },
+    {
+      "path": "cgi-bin/orders.c",
+      "language": "c",
+      "name": "cgi-bin/orders",
+      "lines": 12,
+      "imports": {
+        "libpq-fe.h": "libpq-fe.h",
+        "stdlib.h": "stdlib.h",
+        "string.h": "string.h"
+      },
+      "exports": {},
+      "functions": [
+        {
+          "qualname": "main",
+          "line": 5,
+          "end_line": 12,
+          "params": [],
+          "decorators": [],
+          "calls": [
+            "PQexec",
+            "getenv",
+            "strcmp"
+          ],
+          "side_effects": [
+            {
+              "kind": "db",
+              "op": "read",
+              "call": "PQexec",
+              "line": 9,
+              "detail": "orders",
+              "verb": "SELECT"
+            }
+          ],
+          "docstring": "",
+          "is_async": false,
+          "http_methods": [
+            "GET"
+          ],
+          "call_sites": {
+            "getenv": 7,
+            "strcmp": 8,
+            "PQexec": 9
+          },
+          "method_branches": []
+        }
+      ],
+      "classes": [],
+      "parse_error": null
+    },
+    {
+      "path": "util.c",
+      "language": "c",
+      "name": "util",
+      "lines": 13,
+      "imports": {
+        "stdio.h": "stdio.h",
+        "stdlib.h": "stdlib.h"
+      },
+      "exports": {},
+      "functions": [
+        {
+          "qualname": "backup",
+          "line": 4,
+          "end_line": 8,
+          "params": [],
+          "decorators": [],
+          "calls": [
+            "system"
+          ],
+          "side_effects": [
+            {
+              "kind": "process",
+              "op": "write",
+              "call": "system",
+              "line": 6,
+              "detail": "tar czf /tmp/backup.tgz /var/data",
+              "verb": "system"
+            }
+          ],
+          "docstring": "",
+          "is_async": false,
+          "http_methods": [],
+          "call_sites": {
+            "system": 6
+          },
+          "method_branches": []
+        },
+        {
+          "qualname": "add",
+          "line": 10,
+          "end_line": 13,
+          "params": [
+            {
+              "name": "a",
+              "type": "int",
+              "required": true,
+              "location": null
+            },
+            {
+              "name": "b",
+              "type": "int",
+              "required": true,
+              "location": null
+            }
+          ],
+          "decorators": [],
+          "calls": [],
+          "side_effects": [],
+          "docstring": "",
+          "is_async": false,
+          "http_methods": [],
+          "call_sites": {},
+          "method_branches": []
+        }
+      ],
+      "classes": [],
+      "parse_error": null
+    }
+  ],
+  "entry_points": [
+    {
+      "kind": "http_route",
+      "framework": "cgi",
+      "handler": "cgi-bin/charge.c::main",
+      "file": "cgi-bin/charge.c",
+      "line": 14,
+      "name": "POST /cgi-bin/charge",
+      "method": "POST",
+      "path": "/cgi-bin/charge",
+      "params": [],
+      "middleware": []
+    },
+    {
+      "kind": "http_route",
+      "framework": "cgi",
+      "handler": "cgi-bin/delete_order.c::main",
+      "file": "cgi-bin/delete_order.c",
+      "line": 6,
+      "name": "DELETE /cgi-bin/delete_order",
+      "method": "DELETE",
+      "path": "/cgi-bin/delete_order",
+      "params": [
+        {
+          "name": "id",
+          "type": null,
+          "required": false,
+          "location": "query"
+        }
+      ],
+      "middleware": []
+    },
+    {
+      "kind": "http_route",
+      "framework": "cgi",
+      "handler": "cgi-bin/orders.c::main",
+      "file": "cgi-bin/orders.c",
+      "line": 5,
+      "name": "GET /cgi-bin/orders",
+      "method": "GET",
+      "path": "/cgi-bin/orders",
+      "params": [],
+      "middleware": []
+    }
+  ],
+  "graph": {
+    "call_edges": [
+      {
+        "source": "cgi-bin/charge.c::main",
+        "target": "cgi-bin/charge.c::notify_billing",
+        "kind": "call",
+        "line": 20
+      }
+    ],
+    "module_edges": [],
+    "resources": [
+      {
+        "id": "db",
+        "kind": "db",
+        "label": "database"
+      },
+      {
+        "id": "db:accounts",
+        "kind": "db",
+        "label": "accounts"
+      },
+      {
+        "id": "db:billing",
+        "kind": "db",
+        "label": "billing"
+      },
+      {
+        "id": "db:customers",
+        "kind": "db",
+        "label": "customers"
+      },
+      {
+        "id": "db:orders",
+        "kind": "db",
+        "label": "orders"
+      },
+      {
+        "id": "http:api.example.com",
+        "kind": "http_out",
+        "label": "api.example.com"
+      },
+      {
+        "id": "process",
+        "kind": "process",
+        "label": "process execution"
+      }
+    ],
+    "data_edges": [
+      {
+        "function": "billing.pc::settle",
+        "resource": "db",
+        "op": "write"
+      },
+      {
+        "function": "billing.pc::settle",
+        "resource": "db:billing",
+        "op": "write"
+      },
+      {
+        "function": "billing.pc::settle",
+        "resource": "db:customers",
+        "op": "read"
+      },
+      {
+        "function": "cgi-bin/charge.c::main",
+        "resource": "db:accounts",
+        "op": "write"
+      },
+      {
+        "function": "cgi-bin/charge.c::notify_billing",
+        "resource": "http:api.example.com",
+        "op": "write"
+      },
+      {
+        "function": "cgi-bin/delete_order.c::main",
+        "resource": "db:orders",
+        "op": "write"
+      },
+      {
+        "function": "cgi-bin/orders.c::main",
+        "resource": "db:orders",
+        "op": "read"
+      },
+      {
+        "function": "util.c::backup",
+        "resource": "process",
+        "op": "write"
+      }
+    ],
+    "stats": {
+      "internal_calls": 1,
+      "unresolved_calls": 14,
+      "external_packages": [
+        "curl/curl",
+        "libpq-fe",
+        "mysql",
+        "stdio",
+        "stdlib",
+        "string"
+      ]
+    }
+  },
+  "flows": [
+    {
+      "id": "post-cgi-bin-charge",
+      "name": "POST /cgi-bin/charge",
+      "entry_kind": "http_route",
+      "entry_name": "POST /cgi-bin/charge",
+      "handler": "cgi-bin/charge.c::main",
+      "framework": "cgi",
+      "method": "POST",
+      "path": "/cgi-bin/charge",
+      "description": "",
+      "steps": [
+        {
+          "order": 1,
+          "depth": 0,
+          "kind": "enter",
+          "function": "cgi-bin/charge.c::main",
+          "line": 14,
+          "label": "POST /cgi-bin/charge -> main",
+          "effect_kind": null,
+          "op": null,
+          "resource": null,
+          "risk": "read_only"
+        },
+        {
+          "order": 2,
+          "depth": 0,
+          "kind": "effect",
+          "function": "cgi-bin/charge.c::main",
+          "line": 19,
+          "label": "writes accounts",
+          "effect_kind": "db",
+          "op": "write",
+          "resource": "db:accounts",
+          "risk": "low_risk_write"
+        },
+        {
+          "order": 3,
+          "depth": 1,
+          "kind": "call",
+          "function": "cgi-bin/charge.c::notify_billing",
+          "line": 20,
+          "label": "calls notify_billing",
+          "effect_kind": null,
+          "op": null,
+          "resource": null,
+          "risk": "read_only"
+        },
+        {
+          "order": 4,
+          "depth": 1,
+          "kind": "effect",
+          "function": "cgi-bin/charge.c::notify_billing",
+          "line": 11,
+          "label": "sends to api.example.com",
+          "effect_kind": "http_out",
+          "op": "write",
+          "resource": "http:api.example.com",
+          "risk": "high_risk"
+        }
+      ],
+      "functions": [
+        "cgi-bin/charge.c::main",
+        "cgi-bin/charge.c::notify_billing"
+      ],
+      "resources": [
+        {
+          "resource": "db:accounts",
+          "op": "write"
+        },
+        {
+          "resource": "http:api.example.com",
+          "op": "write"
+        }
+      ],
+      "risk": "high_risk",
+      "reasons": [
+        {
+          "level": "low_risk_write",
+          "text": "writes accounts",
+          "where": "cgi-bin/charge.c:19"
+        },
+        {
+          "level": "high_risk",
+          "text": "sends data to an external service (api.example.com)",
+          "where": "cgi-bin/charge.c:11"
+        },
+        {
+          "level": "info",
+          "text": "writes data but no authentication middleware or check was detected -- verify access control",
+          "where": "cgi-bin/charge.c:14"
+        }
+      ],
+      "authenticated": false,
+      "middleware": [],
+      "truncated": false
+    },
+    {
+      "id": "delete-cgi-bin-delete-order",
+      "name": "DELETE /cgi-bin/delete_order",
+      "entry_kind": "http_route",
+      "entry_name": "DELETE /cgi-bin/delete_order",
+      "handler": "cgi-bin/delete_order.c::main",
+      "framework": "cgi",
+      "method": "DELETE",
+      "path": "/cgi-bin/delete_order",
+      "description": "",
+      "steps": [
+        {
+          "order": 1,
+          "depth": 0,
+          "kind": "enter",
+          "function": "cgi-bin/delete_order.c::main",
+          "line": 6,
+          "label": "DELETE /cgi-bin/delete_order -> main",
+          "effect_kind": null,
+          "op": null,
+          "resource": null,
+          "risk": "read_only"
+        },
+        {
+          "order": 2,
+          "depth": 0,
+          "kind": "effect",
+          "function": "cgi-bin/delete_order.c::main",
+          "line": 11,
+          "label": "writes orders",
+          "effect_kind": "db",
+          "op": "write",
+          "resource": "db:orders",
+          "risk": "high_risk"
+        }
+      ],
+      "functions": [
+        "cgi-bin/delete_order.c::main"
+      ],
+      "resources": [
+        {
+          "resource": "db:orders",
+          "op": "write"
+        }
+      ],
+      "risk": "high_risk",
+      "reasons": [
+        {
+          "level": "high_risk",
+          "text": "deletes orders records",
+          "where": "cgi-bin/delete_order.c:11"
+        },
+        {
+          "level": "high_risk",
+          "text": "HTTP DELETE endpoint",
+          "where": "cgi-bin/delete_order.c:6"
+        },
+        {
+          "level": "info",
+          "text": "writes data but no authentication middleware or check was detected -- verify access control",
+          "where": "cgi-bin/delete_order.c:6"
+        }
+      ],
+      "authenticated": false,
+      "middleware": [],
+      "truncated": false
+    },
+    {
+      "id": "get-cgi-bin-orders",
+      "name": "GET /cgi-bin/orders",
+      "entry_kind": "http_route",
+      "entry_name": "GET /cgi-bin/orders",
+      "handler": "cgi-bin/orders.c::main",
+      "framework": "cgi",
+      "method": "GET",
+      "path": "/cgi-bin/orders",
+      "description": "",
+      "steps": [
+        {
+          "order": 1,
+          "depth": 0,
+          "kind": "enter",
+          "function": "cgi-bin/orders.c::main",
+          "line": 5,
+          "label": "GET /cgi-bin/orders -> main",
+          "effect_kind": null,
+          "op": null,
+          "resource": null,
+          "risk": "read_only"
+        },
+        {
+          "order": 2,
+          "depth": 0,
+          "kind": "effect",
+          "function": "cgi-bin/orders.c::main",
+          "line": 9,
+          "label": "reads orders",
+          "effect_kind": "db",
+          "op": "read",
+          "resource": "db:orders",
+          "risk": "read_only"
+        }
+      ],
+      "functions": [
+        "cgi-bin/orders.c::main"
+      ],
+      "resources": [
+        {
+          "resource": "db:orders",
+          "op": "read"
+        }
+      ],
+      "risk": "read_only",
+      "reasons": [],
+      "authenticated": false,
+      "middleware": [],
+      "truncated": false
+    }
+  ],
+  "tools": [
+    {
+      "name": "charge_cgi_bin",
+      "flow_id": "post-cgi-bin-charge",
+      "description": "POST /cgi-bin/charge. Changes accounts, api.example.com.",
+      "risk": "high_risk",
+      "safe": false,
+      "include": false,
+      "exposable": true,
+      "method": "POST",
+      "path": "/cgi-bin/charge",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "notes": [
+        "no authentication detected on this write"
+      ],
+      "source": "rules"
+    },
+    {
+      "name": "delete_cgi_bin_delete_order",
+      "flow_id": "delete-cgi-bin-delete-order",
+      "description": "DELETE /cgi-bin/delete_order. Changes orders.",
+      "risk": "high_risk",
+      "safe": false,
+      "include": false,
+      "exposable": true,
+      "method": "DELETE",
+      "path": "/cgi-bin/delete_order",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "query-string parameter"
+          }
+        },
+        "additionalProperties": false
+      },
+      "notes": [
+        "no authentication detected on this write"
+      ],
+      "source": "rules"
+    },
+    {
+      "name": "list_cgi_bin_orders",
+      "flow_id": "get-cgi-bin-orders",
+      "description": "GET /cgi-bin/orders. Reads orders.",
+      "risk": "read_only",
+      "safe": true,
+      "include": true,
+      "exposable": true,
+      "method": "GET",
+      "path": "/cgi-bin/orders",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "notes": [],
+      "source": "rules"
+    }
+  ],
+  "orchestration": {
+    "coordinator": {
+      "id": "coordinator",
+      "name": "Coordinator",
+      "role": "coordinator",
+      "description": "Understands the user's goal, routes it to the right specialist, and gathers approvals before any write. It holds no tools itself, so every data change goes through an approval point.",
+      "domain": "",
+      "flows": [],
+      "tool_flows": [],
+      "risk": "read_only"
+    },
+    "agents": [
+      {
+        "id": "cgi-bin-agent",
+        "name": "Cgi bin agent",
+        "role": "specialist",
+        "description": "Handles cgi bin requests with 3 tools; 2 change data and need approval.",
+        "domain": "cgi-bin",
+        "flows": [
+          "delete-cgi-bin-delete-order",
+          "get-cgi-bin-orders",
+          "post-cgi-bin-charge"
+        ],
+        "tool_flows": [
+          "delete-cgi-bin-delete-order",
+          "get-cgi-bin-orders",
+          "post-cgi-bin-charge"
+        ],
+        "risk": "high_risk"
+      }
+    ],
+    "approvals": [
+      {
+        "flow_id": "delete-cgi-bin-delete-order",
+        "agent": "cgi-bin-agent",
+        "level": "human",
+        "reason": "deletes orders records"
+      },
+      {
+        "flow_id": "post-cgi-bin-charge",
+        "agent": "cgi-bin-agent",
+        "level": "human",
+        "reason": "sends data to an external service (api.example.com)"
+      }
+    ],
+    "notes": ""
+  },
+  "multimodal": [
+    {
+      "kind": "voice",
+      "title": "Voice self-service",
+      "description": "Expose the read-only lookups in these flows to a voice agent (phone or assistant), so callers can check status without waiting for staff. Keep writes behind confirmation.",
+      "flows": [
+        "get-cgi-bin-orders"
+      ],
+      "evidence": [
+        "GET /cgi-bin/orders: order"
+      ],
+      "source": "rules"
+    }
+  ],
+  "roadmap": {
+    "phases": [
+      {
+        "id": "phase-1",
+        "name": "Phase 1: Read-only tools",
+        "summary": "Expose 1 read-only tool(s) through `legacy2mcp generate`. Agents can look things up but change nothing; every call is schema-validated and audit-logged.",
+        "effort": "S",
+        "effort_days": 2,
+        "risk": "read_only",
+        "tool_flows": [
+          "get-cgi-bin-orders"
+        ],
+        "prerequisites": [
+          "Review each tool's description and input schema in the report",
+          "Point the generated config at a staging base URL"
+        ],
+        "exit_criteria": [
+          "Agents answer real questions using only these tools",
+          "Audit log reviewed for a week with no surprises"
+        ]
+      },
+      {
+        "id": "phase-2",
+        "name": "Phase 2: Low-risk writes with approval",
+        "summary": "No low-risk write tools were proposed; use this phase to put approvals and auth in place for phase 3.",
+        "effort": "S",
+        "effort_days": 2,
+        "risk": "read_only",
+        "tool_flows": [],
+        "prerequisites": [
+          "Decide the approval policy (who approves, which writes are auto-approved)",
+          "Add authentication to 2 write flow(s) that showed none"
+        ],
+        "exit_criteria": [
+          "Every write is attributable to an approver in the audit log",
+          "Rollback path tested for each write tool"
+        ]
+      },
+      {
+        "id": "phase-3",
+        "name": "Phase 3: Agent orchestration",
+        "summary": "Run a coordinator with 1 specialist agent(s); add 2 high-risk tool(s) (HTTP DELETE endpoint; deletes orders records; sends data to an external service) behind human approval on every call, and 1 multimodal intake path(s).",
+        "effort": "M",
+        "effort_days": 12,
+        "risk": "high_risk",
+        "tool_flows": [
+          "post-cgi-bin-charge",
+          "delete-cgi-bin-delete-order"
+        ],
+        "prerequisites": [
+          "Human-approval UI or chat step wired to the coordinator",
+          "Spending/deletion limits agreed with the business owner",
+          "Incident runbook for a bad agent action"
+        ],
+        "exit_criteria": [
+          "High-risk calls happen only after a recorded human approval",
+          "End-to-end flows succeed on staging data"
+        ]
+      }
+    ]
+  }
+}

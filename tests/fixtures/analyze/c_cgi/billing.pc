@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+int settle(int customer_id)
+{
+    EXEC SQL BEGIN DECLARE SECTION;
+    int id;
+    EXEC SQL END DECLARE SECTION;
+    EXEC SQL SELECT name INTO :name FROM customers WHERE id = :customer_id;
+    EXEC SQL UPDATE billing SET paid = 1
+        WHERE customer_id = :customer_id;
+    EXEC SQL COMMIT;
+    return 0;
+}

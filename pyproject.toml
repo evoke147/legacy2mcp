@@ -52,6 +52,7 @@ dev = [
     "tree-sitter-typescript>=0.23,<1",
     "tree-sitter-java>=0.23,<1",
     "tree-sitter-kotlin>=1.1,<2",
+    "tree-sitter-c>=0.23,<1",
     "anthropic>=2.13,<3",
     "graphql-core>=3.2,<4",
     "ruff==0.17.8",
@@ -84,7 +85,7 @@ dev = [
 # `legacy2mcp analyze` (whole-codebase analysis). Kept out of the core install
 # so the SOAP/DB/REST server path stays as light as it is today. Python is
 # parsed with the standard library; tree-sitter is for JS/TS, Java, Kotlin,
-# Scala, Elixir and Ruby.
+# Scala, Elixir, Ruby and C.
 analyze = [
     "pathspec>=0.12,<2",
     "defusedxml>=0.7.1,<1",
@@ -97,6 +98,7 @@ analyze = [
     "tree-sitter-scala>=0.23,<1",
     "tree-sitter-ruby>=0.23,<1",
     "tree-sitter-perl>=2.1,<3",
+    "tree-sitter-c>=0.23,<1",
 ]
 # DB adapter drivers -- install only the one(s) you need. Core install has
 # no DB driver dependency; the adapter imports these lazily per dialect.

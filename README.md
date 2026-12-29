@@ -171,6 +171,7 @@ The full walkthrough is in the [analyze guide](docs/analyze.md) and the [CLI gui
 | **Elixir** | Phoenix routers, Ecto, Oban, Broadway, Quantum |
 | **Ruby** | Rails routes, Sinatra, ActiveJob/Sidekiq, Rake, `whenever` |
 | **Perl** | CGI, Mojolicious, Dancer/Dancer2, Catalyst |
+| **C** | CGI programs, socket daemons, embedded SQL (Pro*C `.pc`) |
 | **ColdFusion (CFML)** | `.cfm` pages, remote CFC methods, ColdBox, FW/1 |
 | **Oracle PL/SQL** | Packages, ORDS REST handlers, Oracle Scheduler, `DBMS_JOB` |
 | **Classic ASP** | `.asp` pages and `#include`d modules, ADO, CDO, `MSXML2` |

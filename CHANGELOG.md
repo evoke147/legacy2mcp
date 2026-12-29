@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **C analyzer** (#83): `legacy2mcp analyze` now reads `.c`, `.h` and
+  Pro*C `.pc` files with tree-sitter. A `main()` that reads CGI environment
+  variables (or lives under `cgi-bin/`) is one route at the file's own path,
+  with the method taken from `REQUEST_METHOD` comparisons; a socket daemon
+  (`socket`/`bind`/`listen`/`accept`) is an entry point of its own. Side
+  effects cover embedded `EXEC SQL`, libpq/MySQL/SQLite/ODBC/OCI calls,
+  libcurl, file writes, sendmail pipes, and process execution through
+  `system()`/`popen()`/`exec`, which uses the shared `process` side-effect
+  kind: a fixed command is a low-risk write, a command built from anything
+  else is high-risk. Scanned code is parsed, never compiled or run.
+
 ## [0.12.0] - 2026-12-27
 
 ### Removed

@@ -36,6 +36,7 @@ _EFFECT_VERB = {
     ("payment", "read"): "looks up", ("payment", "write"): "charges/changes via",
     ("email", "write"): "sends email via", ("queue", "write"): "enqueues to",
     ("file", "write"): "writes", ("auth", "read"): "checks", ("auth", "write"): "changes",
+    ("process", "write"): "runs",
 }
 
 

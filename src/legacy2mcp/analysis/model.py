@@ -24,7 +24,7 @@ SCHEMA_VERSION = "1"
 
 # Side-effect kinds a call site can be tagged with. `op` on a SideEffect is
 # "read" or "write" where that distinction is knowable from the call alone.
-SIDE_EFFECT_KINDS = ("db", "http_out", "email", "payment", "queue", "file", "auth")
+SIDE_EFFECT_KINDS = ("db", "http_out", "email", "payment", "queue", "file", "auth", "process")
 
 # A db effect whose SQL was assembled by interpolating variables keeps the verb
 # and table read from the literal text around them and carries this suffix, so

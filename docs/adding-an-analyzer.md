@@ -49,7 +49,7 @@ class CSharpAnalyzer:
 
 - a `Module` ([`model.py`](../src/legacy2mcp/analysis/model.py)): its functions,
   each with `calls` (callee names as written), `side_effects` (kind
-  `db`/`http_out`/`email`/`payment`/`queue`/`file`/`auth`, op `read`/`write`) and
+  `db`/`http_out`/`email`/`payment`/`queue`/`file`/`auth`/`process`, op `read`/`write`) and
   `decorators` (or annotations / attributes);
 - `entry_points`: HTTP routes, CLI commands, scheduled jobs and message
   handlers, each with method, path, params and wrapping middleware;
